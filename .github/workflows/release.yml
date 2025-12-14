@@ -62,6 +62,7 @@ jobs:
           max_attempts: 3
           command: |
             docker buildx build \
+              --build-arg GH_RUNNER_VERSION=${{ env.TAG }} \
               --file Dockerfile \
               --platform linux/amd64,linux/arm64 \
               --tag ${{ env.ORG }}/github-runner:${{ env.TAG }} \
@@ -112,6 +113,7 @@ jobs:
           max_attempts: 3
           command: |
             docker buildx build \
+              --build-arg GH_RUNNER_VERSION=${{ env.TAG }} \
               --file Dockerfile.ubuntu-${{ matrix.release }} \
               --platform linux/amd64,linux/arm64 \
               --tag ${{ env.ORG }}/github-runner:${{ env.TAG }}-ubuntu-${{ matrix.release }} \
@@ -161,6 +163,7 @@ jobs:
           max_attempts: 3
           command: |
             docker buildx build \
+              --build-arg GH_RUNNER_VERSION=${{ env.TAG }} \
               --file Dockerfile.debian-${{ matrix.release }} \
               --platform linux/amd64,linux/arm64 \
               --tag ${{ env.ORG }}/github-runner:${{ env.TAG }}-debian-${{ matrix.release }} \
