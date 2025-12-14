@@ -15,6 +15,9 @@ permissions:
   contents: read
   packages: write
 
+env:
+  GH_RUNNER_VERSION: 2.330.0
+
 jobs:
   ubuntu_tests:
     runs-on: ubuntu-latest
@@ -58,6 +61,7 @@ jobs:
           max_attempts: 3
           command: |
             docker buildx build \
+              --build-arg GH_RUNNER_VERSION=${{ env.GH_RUNNER_VERSION }} \
               --file Dockerfile.ubuntu-${{ matrix.release }} \
               --platform linux/${{ matrix.platform }} \
               --tag ${{ env.GH_RUNNER_IMAGE }} \
@@ -170,6 +174,7 @@ jobs:
           max_attempts: 3
           command: |
             docker buildx build \
+              --build-arg GH_RUNNER_VERSION=${{ env.GH_RUNNER_VERSION }} \
               --file Dockerfile.debian-${{ matrix.release }} \
               --platform linux/${{ matrix.platform }} \
               --tag ${{ env.GH_RUNNER_IMAGE }} \
@@ -265,6 +270,7 @@ jobs:
           max_attempts: 3
           command: |
             docker buildx build \
+              --build-arg GH_RUNNER_VERSION=${{ env.GH_RUNNER_VERSION }} \
               --file Dockerfile \
               --platform linux/amd64,linux/arm64 \
               --tag ${{ env.ORG }}/github-runner:latest \
@@ -313,6 +319,7 @@ jobs:
           max_attempts: 3
           command: |
             docker buildx build \
+              --build-arg GH_RUNNER_VERSION=${{ env.GH_RUNNER_VERSION }} \
               --file Dockerfile.ubuntu-${{ matrix.release }} \
               --platform linux/amd64,linux/arm64 \
               --tag ${{ env.ORG }}/github-runner:ubuntu-${{ matrix.release }} \
@@ -361,6 +368,7 @@ jobs:
           max_attempts: 3
           command: |
             docker buildx build \
+              --build-arg GH_RUNNER_VERSION=${{ env.GH_RUNNER_VERSION }} \
               --file Dockerfile.debian-${{ matrix.release }} \
               --platform linux/amd64,linux/arm64 \
               --tag ${{ env.ORG }}/github-runner:debian-${{ matrix.release }} \
