@@ -74,6 +74,7 @@ _RUN_AS_ROOT=${RUN_AS_ROOT:="true"}
 _START_DOCKER_SERVICE=${START_DOCKER_SERVICE:="false"}
 _UNSET_CONFIG_VARS=${UNSET_CONFIG_VARS:="false"}
 _CONFIGURED_ACTIONS_RUNNER_FILES_DIR=${CONFIGURED_ACTIONS_RUNNER_FILES_DIR:-""}
+_OVERWRITE_RUNNER_CONFIG=${OVERWRITE_RUNNER_CONFIG:-false}
 
 # ensure backwards compatibility
 if [[ -z ${RUNNER_SCOPE} ]]; then
@@ -217,7 +218,10 @@ if [[ -n "${_CONFIGURED_ACTIONS_RUNNER_FILES_DIR}" ]]; then
 else
   echo "Runner reusage is disabled"
   if [[ ${_DEBUG_ONLY} == "false" ]]; then
-    [[ -f "/actions-runner/.runner" ]] && rm -f /actions-runner/.runner
+    if [[ -f "/actions-runner/.runner" ]] && [[ ${_OVERWRITE_RUNNER_CONFIG} == "true" ]]; then
+      echo "A runner configuration already exists and OVERWRITE_RUNNER_CONFIG is set to true. Deleting old configuration"
+      rm -f /actions-runner/.runner /actions-runner/.credentials /actions-runner/.credentials_rsaparams
+    fi
     configure_runner
   fi
 fi
